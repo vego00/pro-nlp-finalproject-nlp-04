@@ -37,7 +37,7 @@ graph TD
 | `src/models/`, `src/config/` | LLM 제공자 설정 (기본 로컬 Ollama / `.env` 오버라이드) |
 | `src/prompts/` | 단계별 프롬프트 |
 | `src/web/` | FastAPI + HTML 대시보드 (기본 실행) |
-| `src/front/` | 기존 Streamlit UI |
+| `src/main.py`, `src/front/` | 기존 Streamlit UI (엔트리포인트, 화면 컴포넌트) |
 | `src/evaluate.py` | 응답 평가 스크립트 |
 | `docs/` | [대시보드 실행 안내](docs/dashboard.md), [평가 에이전트](docs/evaluation_agent.md), [로컬 PostgreSQL 안내](docs/postgresql-local.md) |
 | `tests/` | 테스트 코드 |
@@ -57,7 +57,11 @@ uv run uvicorn web.app:app --app-dir src --host 127.0.0.1 --port 8000
 
 ### 2. 기존 Streamlit UI (팀 프로젝트 원본 UI)
 
-기존 팀 프로젝트 화면을 실행하려면 `src/front/` 엔트리포인트를 사용합니다.
+기존 팀 프로젝트 화면은 Streamlit으로 실행합니다.
+
+```bash
+uv run streamlit run src/main.py
+```
 
 ## 담당 역할 (팀 프로젝트 기준)
 
